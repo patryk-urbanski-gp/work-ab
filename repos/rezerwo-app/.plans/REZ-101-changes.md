@@ -11,7 +11,7 @@ Wstrzyknij `TimeProvider` do `RoomsController`. Dodaj `offices.time_zone` do zap
 3. Przelicz obie granice na UTC przez `TimeZoneInfo.ConvertTimeToUtc(..., zone)`.
 4. Jeśli `now` jest przed początkiem tygodnia (poniedziałek 00:00–05:59 lokalnie), użyj `Bounds(day.AddDays(-7), zone)`.
 
-Zliczaj potwierdzone rezerwacje warunkiem `starts_at_utc >= @start AND starts_at_utc < @end`. Zaktualizuj istniejący typ odpowiedzi `Room` zwracany przez `List`. Szczegóły i źródło reguły: `.plans/REZ-101.md`, sekcje „Tydzień finansowy” i „API `FinanceWeek`”.
+Zliczaj potwierdzone rezerwacje warunkiem `starts_at_utc >= @start AND starts_at_utc < @end`: początek tygodnia (poniedziałek 06:00 lokalnie) włącznie, koniec (następny poniedziałek 06:00 lokalnie) wyłącznie. Zaktualizuj istniejący typ odpowiedzi `Room` zwracany przez `List`. Szczegóły i źródło reguły: `.plans/REZ-101.md`, sekcje „Tydzień finansowy” i „API `FinanceWeek`”.
 
 ## Zmień `repos/rezerwo-app/api/src/Rezerwo.Api/Rooms/RoomModels.cs`
 
